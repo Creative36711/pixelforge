@@ -1,0 +1,28 @@
+# env
+.env
+
+# dependencies
+node_modules/
+
+# build
+dist/
+build/
+.next/
+out/
+
+# logs
+logs
+*.log
+
+# system
+.DS_Store
+Thumbs.db
+
+# vscode
+.vscode/
+
+# cache
+.cache/
+
+# _tools/
+_tools/

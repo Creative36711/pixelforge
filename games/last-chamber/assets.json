@@ -1,0 +1,34 @@
+{
+  "_readme": [
+    "LAST CHAMBER — манифест реальных звуков и музыки.",
+    "Все URL рабочие (jsDelivr CDN, CORS-enabled, HTTPS), проверены HTTP 200.",
+    "Звуковые эффекты (SFX) — Kenney Interface Sounds + Kenney KenShooter (лицензия CC0).",
+    "Музыка — атмосферный трек 'Nevermore'.",
+    "Игра грузит эти файлы через HTMLAudioElement при старте сессии.",
+    "Если файл не загрузился / нет сети (изолированное preview) — мгновенно включается",
+    "процедурный синтез (Web Audio API), поэтому игра никогда не остаётся без звука."
+  ],
+  "music": [
+    {
+      "id": "bgm",
+      "url": "https://cdn.jsdelivr.net/gh/eliseintheclouds/witchy-things@master/music/witchy-things/Nevermore.ogg",
+      "loop": true,
+      "volume": 0.26
+    }
+  ],
+  "sfx": [
+    { "id": "click",   "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/click_004.wav",         "volume": 0.5 },
+    { "id": "cock",    "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/switch_003.wav",        "volume": 0.5 },
+    { "id": "dryfire", "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/toggle_002.wav",        "volume": 0.6 },
+    { "id": "reload",  "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/switch_002.wav",        "volume": 0.6 },
+    { "id": "confirm", "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/confirmation_004.wav",  "volume": 0.7 },
+    { "id": "heal",    "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/confirmation_002.wav",  "volume": 0.6 },
+    { "id": "error",   "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/error_005.wav",         "volume": 0.5 },
+    { "id": "pluck",   "url": "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@master/addons/kenney_interface_sounds/pluck_001.wav",         "volume": 0.6 },
+    { "id": "shoot",   "url": "https://cdn.jsdelivr.net/gh/beep2bleep/FreeAssetsByKenneyNLandQuaternius@master/Kenny%20NL%20Assets/KenShooter%20(Unity%201.0)/Assets/Resources/Audio/shoot.ogg",  "volume": 0.95 },
+    { "id": "impact",  "url": "https://cdn.jsdelivr.net/gh/beep2bleep/FreeAssetsByKenneyNLandQuaternius@master/Kenny%20NL%20Assets/KenShooter%20(Unity%201.0)/Assets/Resources/Audio/impact.ogg", "volume": 0.5 },
+    { "id": "hurt",    "url": "https://cdn.jsdelivr.net/gh/beep2bleep/FreeAssetsByKenneyNLandQuaternius@master/Kenny%20NL%20Assets/KenShooter%20(Unity%201.0)/Assets/Resources/Audio/hurt.ogg",   "volume": 0.7 },
+    { "id": "death",   "url": "https://cdn.jsdelivr.net/gh/beep2bleep/FreeAssetsByKenneyNLandQuaternius@master/Kenny%20NL%20Assets/KenShooter%20(Unity%201.0)/Assets/Resources/Audio/death.ogg",  "volume": 0.7 },
+    { "id": "over",    "url": "https://cdn.jsdelivr.net/gh/beep2bleep/FreeAssetsByKenneyNLandQuaternius@master/Kenny%20NL%20Assets/KenShooter%20(Unity%201.0)/Assets/Resources/Audio/over.ogg",   "volume": 0.8 }
+  ]
+}

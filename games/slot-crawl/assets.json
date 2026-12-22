@@ -1,0 +1,32 @@
+{
+  "_readme": "Slot Crawl asset manifest. All runtime assets resolve from the GitHub Pages asset base unless an entry already contains an absolute URL.",
+  "assetBase": "https://creative36711.github.io/games-assets/slot-crawl/",
+  "music": [
+    { "id": "bgm_dungeon", "url": "audio/music/bgm_dungeon_dark_casino_loop.mp3", "loop": true, "volume": 1.0, "mood": "busy tomb ambience with stronger presence for exploration floors" },
+    { "id": "bgm_tension", "url": "audio/music/bgm_deep_tension_loop.mp3", "loop": true, "volume": 1.0, "mood": "dramatic fantasy battle tension for deeper floors" },
+    { "id": "bgm_boss", "url": "audio/music/bgm_lich_boss_loop.wav", "loop": true, "volume": 0.34, "mood": "epic dark fantasy boss loop" },
+    { "id": "bgm_victory", "url": "audio/music/bgm_victory_stinger.mp3", "loop": false, "volume": 0.44, "mood": "medieval victory cue" }
+  ],
+  "sfx": [
+    { "id": "sfx_spin_start", "url": "audio/sfx/spin_start_mechanical_magic.ogg", "volume": 0.88, "desc": "darker chip-handle spin-up" },
+    { "id": "sfx_reel_stop", "url": "audio/sfx/reel_stop_gold_click.ogg", "volume": 0.82, "desc": "dark metal latch reel stop" },
+    { "id": "sfx_match_pair", "url": "audio/sfx/match_pair_chime.ogg", "volume": 0.76 },
+    { "id": "sfx_match_triple", "url": "audio/sfx/match_triple_jackpot.ogg", "volume": 0.90 },
+    { "id": "sfx_no_match", "url": "audio/sfx/no_match_soft_tick.ogg", "volume": 0.54 },
+    { "id": "sfx_attack_hit", "url": "audio/sfx/attack_hit_slash.ogg", "volume": 0.72 },
+    { "id": "sfx_shield_block", "url": "audio/sfx/shield_block_metal_magic.ogg", "volume": 0.72 },
+    { "id": "sfx_player_heal", "url": "audio/sfx/player_heal_holy.ogg", "volume": 0.72 },
+    { "id": "sfx_player_hit", "url": "audio/sfx/player_hit_dark.ogg", "volume": 0.86 },
+    { "id": "sfx_player_death", "url": "audio/sfx/player_death_deep.ogg", "volume": 0.82 },
+    { "id": "sfx_enemy_death", "url": "audio/sfx/enemy_death_poof.ogg", "volume": 0.66 },
+    { "id": "sfx_symbol_pick", "url": "audio/sfx/symbol_pick_card.ogg", "volume": 0.64 },
+    { "id": "sfx_symbol_risky", "url": "audio/sfx/symbol_risky_cursed.ogg", "volume": 0.76 },
+    { "id": "sfx_bomb_explode", "url": "audio/sfx/bomb_explode_arcane.ogg", "volume": 0.88 },
+    { "id": "sfx_chaos_trigger", "url": "audio/sfx/chaos_trigger_glitch.ogg", "volume": 0.70 },
+    { "id": "sfx_curse_trigger", "url": "audio/sfx/curse_trigger_whisper.ogg", "volume": 0.72 },
+    { "id": "sfx_boss_spawn", "url": "audio/sfx/boss_spawn_laugh.ogg", "volume": 0.84 },
+    { "id": "sfx_floor_clear", "url": "audio/sfx/floor_clear_gate.ogg", "volume": 0.74 },
+    { "id": "sfx_coin", "url": "audio/sfx/coin_gold_ping.ogg", "volume": 0.66 },
+    { "id": "sfx_victory", "url": "audio/sfx/victory_jackpot_fanfare.ogg", "volume": 0.92 }
+  ]
+}

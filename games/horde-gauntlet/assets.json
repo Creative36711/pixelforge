@@ -1,0 +1,43 @@
+{
+  "_readme": "Манифест звуков Horde Gauntlet. Все звуки и музыка из библиотек CC0 / OpenGameArt.",
+
+  "music": [
+    {
+      "id": "bgm_calm",
+      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/music/bgm_calm.ogg",
+      "loop": true,
+      "volume": 1.2
+    },
+    {
+      "id": "bgm_intense",
+      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/music/bgm_intense.ogg",
+      "loop": true,
+      "volume": 1.4
+    },
+    {
+      "id": "bgm_boss",
+      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/music/bgm_boss.ogg",
+      "loop": true,
+      "volume": 1.6
+    }
+  ],
+
+  "sfx": [
+    { "id": "sfx_attack_melee",    "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/attack_melee.wav",    "volume": 0.4 },
+    { "id": "sfx_attack_ranged",   "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/attack_ranged.wav",   "volume": 0.33 },
+    { "id": "sfx_attack_aoe",      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/attack_aoe.wav",      "volume": 0.43 },
+    { "id": "sfx_attack_lightning","url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/attack_lightning.wav","volume": 0.4 },
+    { "id": "sfx_enemy_hit",       "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/enemy_hit.wav",       "volume": 0.27 },
+    { "id": "sfx_enemy_death",     "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/enemy_death.wav",     "volume": 0.33 },
+    { "id": "sfx_player_hit",      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/player_hit.wav",      "volume": 0.47 },
+    { "id": "sfx_player_death",    "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/player_death.wav",    "volume": 0.53 },
+    { "id": "sfx_levelup",         "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/levelup.wav",         "volume": 0.5 },
+    { "id": "sfx_upgrade_pick",    "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/upgrade_pick.wav",    "volume": 0.43 },
+    { "id": "sfx_evolution",       "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/evolution.wav",       "volume": 0.6 },
+    { "id": "sfx_boss_spawn",      "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/boss_spawn.wav",      "volume": 0.53 },
+    { "id": "sfx_curse_toggle",    "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/curse_toggle.wav",    "volume": 0.4 },
+    { "id": "sfx_run_start",       "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/run_start.wav",       "volume": 0.47 },
+    { "id": "sfx_timer_warning",   "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/timer_warning.wav",   "volume": 0.5 },
+    { "id": "sfx_victory",         "url": "https://creative36711.github.io/games-assets/horde-gauntlet/sounds/sfx/victory.wav",         "volume": 0.57 }
+  ]
+}

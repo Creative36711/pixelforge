@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply bg-pf-dark text-pf-text font-sans antialiased;
+  }
+
+  /* Кастомный скроллбар в стиле Steam */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-pf-darker;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-pf-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-pf-border-light;
+  }
+}
+
+@layer components {
+  .steam-card {
+    @apply bg-pf-surface border border-pf-border rounded-lg 
+           transition-all duration-200 hover:border-pf-accent/50 
+           hover:shadow-lg hover:shadow-pf-accent/10;
+  }
+
+  .steam-btn {
+    @apply px-6 py-2.5 rounded-md font-medium transition-all duration-200
+           bg-pf-accent hover:bg-pf-accent-hover text-white
+           shadow-md hover:shadow-lg hover:shadow-pf-accent/25
+           active:scale-[0.98];
+  }
+
+  .steam-btn-secondary {
+    @apply px-6 py-2.5 rounded-md font-medium transition-all duration-200
+           bg-pf-surface-light hover:bg-pf-surface-hover text-pf-text
+           border border-pf-border hover:border-pf-border-light;
+  }
+
+  .steam-input {
+    @apply w-full px-4 py-3 rounded-md bg-pf-darker border border-pf-border
+           text-pf-text placeholder-pf-text-muted
+           focus:outline-none focus:border-pf-accent focus:ring-1 focus:ring-pf-accent/50
+           transition-all duration-200;
+  }
+
+  .spark-glow {
+    @apply text-pf-spark drop-shadow-[0_0_6px_rgba(245,158,11,0.5)];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-pf-accent to-pf-accent-light bg-clip-text text-transparent;
+  }
+
+  .page-container {
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}

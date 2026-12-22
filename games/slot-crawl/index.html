@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Slot Crawl — PixiJS Edition</title>
+  <style>
+    :root{
+      --cursor-default:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M5 4l11 2 9 9-3 3-8-8-2 11-7 10-1-1 5-13L5 4z' fill='%2312081f'/%3E%3Cpath d='M5 4l11 2 9 9-3 3-8-8-2 11-7 10-1-1 5-13L5 4z' stroke='%23ffecae' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='15' r='3.2' fill='%2366d8ff' stroke='%23ffecae' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") 6 3, auto;
+      --cursor-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M8 6l11 4 6 7 3 10-5 5-7-2-5-9-3-15z' fill='%23210f33'/%3E%3Cpath d='M8 6l11 4 6 7 3 10-5 5-7-2-5-9-3-15z' stroke='%23ffd76a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 13l5 2 3 4' stroke='%2366d8ff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='10' r='4' fill='%23b887ff' stroke='%23ffecae' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") 8 4, pointer;
+    }
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05020a;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:var(--cursor-default);overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+    body{background:radial-gradient(circle at 50% 10%,#23103d 0%,#090412 38%,#030207 100%);touch-action:manipulation}
+    #app{width:100%;height:100%;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
+    canvas{display:block;width:100%;height:100%;cursor:var(--cursor-default);outline:none;-webkit-tap-highlight-color:transparent}
+    a,button,[role="button"],.is-clickable{cursor:var(--cursor-pointer)!important}
+    .noscript{position:fixed;inset:0;display:grid;place-items:center;color:#fff6e8;background:#12081f;padding:24px;text-align:center}
+  </style>
+</head>
+<body>
+  <noscript><div class="noscript">Для запуска Slot Crawl нужен JavaScript.</div></noscript>
+  <div id="app"></div>
+  <script id="asset-manifest" type="application/json">
+  {
+    "music": [
+      { "id": "bgm_dungeon", "url": "audio/music/bgm_dungeon_dark_casino_loop.ogg", "loop": true, "volume": 0.30 },
+      { "id": "bgm_tension", "url": "audio/music/bgm_deep_tension_loop.ogg", "loop": true, "volume": 0.35 },
+      { "id": "bgm_boss", "url": "audio/music/bgm_lich_boss_loop.ogg", "loop": true, "volume": 0.42 },
+      { "id": "bgm_victory", "url": "audio/music/bgm_victory_stinger.ogg", "loop": false, "volume": 0.55 }
+    ],
+    "sfx": [
+      { "id": "sfx_spin_start", "url": "audio/sfx/spin_start_mechanical_magic.wav", "volume": 0.70 },
+      { "id": "sfx_reel_stop", "url": "audio/sfx/reel_stop_gold_click.wav", "volume": 0.60 },
+      { "id": "sfx_match_pair", "url": "audio/sfx/match_pair_chime.wav", "volume": 0.72 },
+      { "id": "sfx_match_triple", "url": "audio/sfx/match_triple_jackpot.wav", "volume": 0.92 },
+      { "id": "sfx_no_match", "url": "audio/sfx/no_match_soft_tick.wav", "volume": 0.42 },
+      { "id": "sfx_attack_hit", "url": "audio/sfx/attack_hit_slash.wav", "volume": 0.68 },
+      { "id": "sfx_shield_block", "url": "audio/sfx/shield_block_metal_magic.wav", "volume": 0.68 },
+      { "id": "sfx_player_heal", "url": "audio/sfx/player_heal_holy.wav", "volume": 0.62 },
+      { "id": "sfx_player_hit", "url": "audio/sfx/player_hit_dark.wav", "volume": 0.76 },
+      { "id": "sfx_player_death", "url": "audio/sfx/player_death_deep.wav", "volume": 0.88 },
+      { "id": "sfx_enemy_death", "url": "audio/sfx/enemy_death_poof.wav", "volume": 0.74 },
+      { "id": "sfx_symbol_pick", "url": "audio/sfx/symbol_pick_card.wav", "volume": 0.66 },
+      { "id": "sfx_symbol_risky", "url": "audio/sfx/symbol_risky_cursed.wav", "volume": 0.72 },
+      { "id": "sfx_bomb_explode", "url": "audio/sfx/bomb_explode_arcane.wav", "volume": 0.88 },
+      { "id": "sfx_chaos_trigger", "url": "audio/sfx/chaos_trigger_glitch.wav", "volume": 0.72 },
+      { "id": "sfx_curse_trigger", "url": "audio/sfx/curse_trigger_whisper.wav", "volume": 0.82 },
+      { "id": "sfx_boss_spawn", "url": "audio/sfx/boss_spawn_laugh.wav", "volume": 0.88 },
+      { "id": "sfx_floor_clear", "url": "audio/sfx/floor_clear_gate.wav", "volume": 0.74 },
+      { "id": "sfx_coin", "url": "audio/sfx/coin_gold_ping.wav", "volume": 0.55 },
+      { "id": "sfx_victory", "url": "audio/sfx/victory_jackpot_fanfare.wav", "volume": 0.95 }
+    ]
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.3/pixi.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

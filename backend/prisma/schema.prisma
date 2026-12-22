@@ -1,0 +1,234 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  PREMIUM
+  TESTER
+  MODERATOR
+  DEVELOPER
+  BANNED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  DUPLICATE
+}
+
+// ✅ Новый enum: тип платежа
+enum PaymentType {
+  SPARKS
+  PREMIUM
+}
+
+model User {
+  id              String    @id @default(uuid())
+  email           String    @unique
+  username        String    @unique
+  passwordHash    String    @map("password_hash")
+  avatarUrl       String?   @map("avatar_url")
+  sparks          Int       @default(0)
+  rating          Int       @default(0)
+  rank            String    @default("Новичок")
+  role            UserRole  @default(USER)
+  isPremium       Boolean   @default(false) @map("is_premium")
+  premiumUntil    DateTime? @map("premium_until")
+  lastDailyBonus  DateTime? @map("last_daily_bonus")
+  isEmailVerified Boolean   @default(false) @map("is_email_verified")
+  discordId       String?   @unique @map("discord_id")
+  discordUsername String?   @map("discord_username")
+  discordAvatar   String?   @map("discord_avatar")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  reviews          Review[]
+  gameResults      GameResult[]
+  gameSessions     GameSession[]
+  library          UserGame[]
+  transactions     Transaction[]
+  yoomoneyPayments YoomoneyPayment[]
+
+  @@map("users")
+}
+
+model Game {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  title          String
+  description    String
+  shortDesc      String   @map("short_desc")
+  price          Int      @default(0)
+  coverUrl       String   @map("cover_url")
+  screenshots    String[]
+  youtubeVideoId String?  @map("youtube_video_id")
+  genre          Genre
+  tags           String[]
+  avgRating      Float    @default(0) @map("avg_rating")
+  totalReviews   Int      @default(0) @map("total_reviews")
+  totalPlays     Int      @default(0) @map("total_plays")
+  isActive       Boolean  @default(true) @map("is_active")
+  isEarlyAccess  Boolean  @default(false) @map("is_early_access")
+  isFree         Boolean  @default(false) @map("is_free")
+  avgPlayTime    Int      @default(30) @map("avg_play_time")
+  version        String   @default("1.0.0")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  reviews     Review[]
+  gameResults GameResult[]
+  userGames   UserGame[]
+  patches     GamePatch[]
+
+  @@map("games")
+}
+
+model GamePatch {
+  id        String   @id @default(uuid())
+  gameId    String   @map("game_id")
+  version   String
+  title     String
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@map("game_patches")
+}
+
+enum Genre {
+  PLATFORMER
+  PUZZLE
+  SHOOTER
+  RPG
+  RUNNER
+  STEALTH
+  ADVENTURE
+  STRATEGY
+  HORROR
+  ARCADE
+  FIGHTING
+  SIMULATION
+  SPORTS
+  RACING
+  SURVIVAL
+  SANDBOX
+  METROIDVANIA
+  ROGUELIKE
+  TOWER_DEFENSE
+  VISUAL_NOVEL
+}
+
+model Review {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  gameId     String   @map("game_id")
+  isPositive Boolean  @map("is_positive")
+  content    String
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@map("reviews")
+}
+
+model GameResult {
+  id                String   @id @default(uuid())
+  userId            String   @map("user_id")
+  gameId            String   @map("game_id")
+  completionPercent Float    @map("completion_percent")
+  bonusRating       Int      @map("bonus_rating")
+  sparksEarned      Int      @map("sparks_earned")
+  playTimeSeconds   Int      @map("play_time_seconds")
+  completedAt       DateTime @default(now()) @map("completed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@map("game_results")
+}
+
+model GameSession {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  gameSlug  String   @map("game_slug")
+  nonce     String   @unique
+  used      Boolean  @default(false)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([gameSlug])
+  @@index([used, expiresAt])
+  @@index([userId, gameSlug, used])
+  @@map("game_sessions")
+}
+
+model UserGame {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  gameId      String    @map("game_id")
+  purchasedAt DateTime  @default(now()) @map("purchased_at")
+  expiresAt   DateTime? @map("expires_at")
+  isTemporary Boolean   @default(false) @map("is_temporary")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@map("user_games")
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  userId      String          @map("user_id")
+  type        TransactionType
+  amount      Int
+  description String
+  createdAt   DateTime        @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+enum TransactionType {
+  GAME_REWARD
+  GAME_PURCHASE
+  REAL_PURCHASE
+  PREMIUM_PURCHASE
+  SPARKS_TRANSFER
+  ADMIN_ADJUSTMENT
+}
+
+model YoomoneyPayment {
+  id            String        @id @default(uuid())
+  userId        String        @map("user_id")
+  label         String        @unique
+  packId        String        @map("pack_id")
+  price         Int
+  sparks        Int           @default(0)
+  // ✅ Новые поля для Premium
+  type          PaymentType   @default(SPARKS)
+  premiumMonths Int?          @map("premium_months")
+  status        PaymentStatus @default(PENDING)
+  operationId   String?       @map("operation_id")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("yoomoney_payments")
+}
